@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Permet un bon affichage sur téléphone -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joyeux anniversaire Starboy – Gotham</title>
+<!-- Le style est dans le fichier style.css -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Joyeux anniversaire, Starboy&nbsp;!</h1>
+<p>Gotham a un message urgent pour toi. Allume le Bat-Signal pour commencer.</p>
+
+<!-- Le ciel : faisceau + logo + immeubles (id="sky" pour que le JS le retrouve) -->
+<div class="sky" id="sky" aria-hidden="true"><div class="beam"></div><div class="logo">🦇</div><div class="skyline"></div></div>
+<button id="sig">Activer le Bat-Signal</button>
+
+<section>
+<h2>Mission 1 : le gâteau</h2>
+<p>Souffle les 3 bougies en les touchant.</p>
+<div class="cake">
+  <!-- 3 bougies = 3 boutons -->
+  <div class="candles"><button class="candle" aria-label="Bougie 1"></button><button class="candle" aria-label="Bougie 2"></button><button class="candle" aria-label="Bougie 3"></button></div>
+  <div class="tier1">🦇</div><div class="tier2">GOTHAM</div>
+</div>
+<!-- Ici le JS écrit les messages ("Encore 2 bougies…", puis le message final) -->
+<div id="msg" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Mission 2 : les cadeaux du Batcave</h2>
+<p>Touche une carte pour la retourner.</p>
+<!-- Pour changer un message : modifie le texte dans <i class="b"> -->
+<div class="cards">
+  <button class="card"><i class="f">?</i><i class="b">Un max de bonheur, sans Joker dans les parages.</i></button>
+  <button class="card"><i class="f">?</i><i class="b">Un Bat-câlin, valable à vie, sans date limite.</i></button>
+  <button class="card"><i class="f">?</i><i class="b">Une année de plus : ton meilleur gadget, Alfred approuve.</i></button>
+</div>
+</section>
+
+<button class="ghost" id="rain">Pluie de chauves-souris 🦇</button>
+
+<!-- Le script est dans le fichier script.js -->
+<script src="script.js"></script>
+</body>
+</html>

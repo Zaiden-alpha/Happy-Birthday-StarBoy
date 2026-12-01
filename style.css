@@ -1,0 +1,63 @@
+/* ===== COULEURS ET BASE ===== */
+/* Les variables (--y = jaune Batman, etc.) permettent de changer une couleur à un seul endroit */
+:root{color-scheme:dark;--bg:#07080c;--fg:#e8e6df;--y:#f5c518;--mut:#8a8f9c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+/* Fond sombre de Gotham avec un petit dégradé en haut */
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",Arial,sans-serif;overflow-x:hidden}
+body{min-height:100vh;text-align:center;padding:24px 16px 48px;background:radial-gradient(ellipse at 50% 0,#1b2030 0,var(--bg) 70%)}
+/* Titre style Batman : Impact, jaune, majuscules */
+h1{font-family:Impact,"Arial Black",sans-serif;letter-spacing:.08em;color:var(--y);font-size:clamp(28px,8vw,52px);margin:8px 0;text-transform:uppercase}
+p{color:var(--mut);margin:6px auto;max-width:34em}
+
+/* ===== LE CIEL + BAT-SIGNAL ===== */
+.sky{position:relative;width:min(100%,360px);height:240px;margin:12px auto;border-radius:16px;background:#0d1018;overflow:hidden;border:1px solid #232838}
+/* Le faisceau est un triangle fait avec des bordures CSS (transparent au départ) */
+.beam{position:absolute;left:50%;bottom:-10px;width:0;height:0;transform:translateX(-50%);border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:260px solid rgba(245,197,24,.0);transition:border-bottom-color .6s}
+/* Quand le ciel a la classe "on" (ajoutée par le JS), le faisceau devient jaune */
+.on .beam{border-bottom-color:rgba(245,197,24,.28)}
+/* Le logo est invisible et petit, puis apparaît en grossissant avec "on" */
+.logo{position:absolute;left:50%;top:48px;transform:translateX(-50%) scale(.6);font-size:84px;opacity:0;transition:.6s;filter:drop-shadow(0 0 12px #000)}
+.on .logo{opacity:1;transform:translateX(-50%) scale(1)}
+/* Les immeubles : un fond rayé découpé en silhouette avec clip-path */
+.sky .skyline{position:absolute;bottom:0;left:0;right:0;height:46px;background:repeating-linear-gradient(90deg,#05060a 0 22px,#0a0c13 22px 40px,#05060a 40px 52px);clip-path:polygon(0 40%,8% 40%,8% 10%,18% 10%,18% 55%,30% 55%,30% 25%,42% 25%,42% 60%,55% 60%,55% 5%,66% 5%,66% 45%,78% 45%,78% 20%,90% 20%,90% 50%,100% 50%,100% 100%,0 100%)}
+
+/* ===== BOUTONS ===== */
+button{font:inherit;cursor:pointer;background:var(--y);color:#111;border:0;border-radius:999px;padding:12px 22px;font-weight:700;letter-spacing:.04em;margin:8px 4px;min-height:44px}
+button:active{transform:scale(.97)}              /* petit effet "appuyé" */
+button.ghost{background:transparent;color:var(--y);border:1px solid var(--y)}
+section{margin:30px auto;max-width:520px}
+h2{color:var(--fg);font-size:18px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+
+/* ===== LE GÂTEAU ===== */
+.cake{position:relative;width:200px;margin:30px auto 0}
+.candles{display:flex;justify-content:space-around;height:70px;align-items:flex-end;padding:0 18px}
+/* Chaque bougie est un bouton (donc cliquable au doigt) : un petit rectangle gris */
+.candle{width:14px;height:44px;background:linear-gradient(#cfd3dc,#7d8393);border-radius:3px;position:relative;cursor:pointer;border:0;padding:0;min-height:0;margin:0}
+/* ::before = la flamme (dessinée en CSS, pas besoin d'image) */
+.candle::before{content:"";position:absolute;left:50%;top:-26px;width:14px;height:24px;margin-left:-7px;background:radial-gradient(ellipse at 50% 70%,#fff4b0,#f5a218 55%,transparent 72%);border-radius:50% 50% 40% 40%;animation:fl .3s infinite alternate;transition:opacity .3s}
+/* Quand la bougie a la classe "out" : la flamme disparaît et une fumée monte (::after) */
+.candle.out::before{opacity:0;animation:none}
+.candle.out::after{content:"";position:absolute;left:50%;top:-34px;width:4px;height:20px;margin-left:-2px;background:rgba(200,200,210,.4);border-radius:4px;animation:sm 1.4s forwards}
+/* Animations : la flamme vacille (fl), la fumée monte et s'efface (sm) */
+@keyframes fl{to{transform:scale(1.12) rotate(4deg)}}
+@keyframes sm{to{transform:translateY(-30px);opacity:0}}
+/* Les deux étages du gâteau */
+.tier1{height:50px;background:#1a1d27;border:2px solid var(--y);border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-size:26px}
+.tier2{height:56px;margin-top:-2px;width:116%;margin-left:-8%;background:#11141c;border:2px solid var(--y);border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;color:var(--y);font-family:Impact,sans-serif;letter-spacing:.2em}
+#msg{min-height:3em;color:var(--y);font-weight:700;margin-top:18px}
+
+/* ===== LES CARTES À RETOURNER ===== */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}   /* 3 colonnes égales */
+.card{perspective:600px;height:110px;cursor:pointer;background:none;border:0;padding:0;margin:0;border-radius:12px;position:relative;transform-style:preserve-3d}
+/* Chaque carte a 2 faces (i) superposées : .f = devant (le "?"), .b = derrière (le message) */
+.card i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;border-radius:12px;font-style:normal;backface-visibility:hidden;transition:transform .5s;font-size:13px;line-height:1.3}
+.card .f{background:#12151e;border:1px solid #2a3042;font-size:34px;color:var(--y)}
+.card .b{background:var(--y);color:#111;font-weight:700;transform:rotateY(180deg)}   /* le dos commence retourné */
+/* Avec la classe "flip" (ajoutée par le JS), les deux faces pivotent : on voit le dos */
+.card.flip .f{transform:rotateY(180deg)}
+.card.flip .b{transform:rotateY(0)}
+
+/* ===== PLUIE DE CHAUVES-SOURIS ===== */
+/* Chaque chauve-souris est placée au-dessus de l'écran puis tombe en tournant */
+.bat{position:fixed;top:-40px;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
